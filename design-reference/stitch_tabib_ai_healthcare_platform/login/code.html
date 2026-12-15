@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — Tabib AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F5',
+        'on-primary-container': '#00363D',
+        'secondary': '#10B981',
+        'on-secondary': '#002113',
+        'secondary-container': '#BEFFDB',
+        'on-secondary-container': '#003824',
+        'dark-navy': '#12263A',
+        'background': '#F7FAFC',
+        'on-background': '#12263A',
+        'surface': '#FFFFFF',
+        'on-surface': '#12263A',
+        'surface-subtle': '#F7FAFC',
+        'surface-container': '#E8F3F5',
+        'on-surface-variant': '#4D6076',
+        'muted-text': '#718096',
+        'border': '#E5ECF0',
+        'outline': '#718096',
+        'outline-variant': '#E5ECF0',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Brand & Value Column -->
+    <section class="lg:col-span-7 flex flex-col justify-between bg-surface border-b lg:border-b-0 lg:border-r border-border px-6 py-8 sm:px-12 lg:px-16 lg:py-12">
+      <!-- Brand Wordmark -->
+      <header class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-md bg-primary text-on-primary shadow-sm" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3C7.02944 3 3 6.79812 3 11.4833C3 13.972 4.13694 16.2088 5.95222 17.758L5.2 21L8.68556 19.3492C9.72111 19.7448 10.8389 19.9667 12 19.9667C16.9706 19.9667 21 16.1685 21 11.4833C21 6.79812 16.9706 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M12 8V15M8.5 11.5H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">TABIB AI</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">ShifaCare Clinic Platform</span>
+        </div>
+      </header>
+
+      <!-- Main Value Proposition -->
+      <main class="my-12 lg:my-0 max-w-xl">
+        <div class="inline-flex items-center gap-2 rounded-full bg-primary-container px-3.5 py-1.5 text-on-primary-container mb-6">
+          <span class="h-2 w-2 rounded-full bg-secondary" aria-hidden="true"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Your Intelligent Healthcare Receptionist</span>
+        </div>
+
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface text-balance mb-4">
+          Your health journey, made simpler.
+        </h1>
+
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty mb-10">
+          Book, manage and update your clinic appointments through an intelligent assistant.
+        </p>
+
+        <!-- Product Benefits List -->
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+          <li class="flex items-start gap-3 rounded-md border border-border bg-surface-subtle p-4">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            </span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Natural-language booking</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Schedule or reschedule visits in plain conversation.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3 rounded-md border border-border bg-surface-subtle p-4">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-secondary-container text-on-secondary-container">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+            </span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Explicit confirmation</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Appointments update only after your approval.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3 rounded-md border border-border bg-surface-subtle p-4">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+            </span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Voice-ready assistance</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Speak directly to check doctor hours and slots.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3 rounded-md border border-border bg-surface-subtle p-4">
+            <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-primary-container text-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_clock</span>
+            </span>
+            <div>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Live clinic sync</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Connected directly to ShifaCare reception.</p>
+            </div>
+          </li>
+        </ul>
+
+        <!-- Subtle Abstract Healthcare Motif -->
+        <div class="hidden sm:flex items-center justify-between rounded-lg border border-border bg-surface-subtle px-6 py-4">
+          <div class="flex items-center gap-3">
+            <svg width="44" height="24" viewBox="0 0 44 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-primary" aria-hidden="true">
+              <path d="M2 12H10L14 4L20 20L25 9L29 12H42" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+              Healthcare appointments, intelligently managed.
+            </p>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary">ShifaCare Clinic</span>
+        </div>
+      </main>
+
+      <footer class="flex flex-wrap items-center justify-between gap-2 pt-6 border-t border-border">
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">ShifaCare Outpatient Clinic · Monday–Friday</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Emergency? Call 1122</span>
+      </footer>
+    </section>
+
+    <!-- Right Elevated Login Card Column -->
+    <section class="lg:col-span-5 flex items-center justify-center px-6 py-12 sm:px-10 bg-background">
+      <div class="w-full max-w-md flex flex-col gap-6">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg border border-border bg-surface p-8 shadow-sm">
+          <header class="mb-6">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mb-1">Welcome back</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sign in to your patient or reception account.</p>
+          </header>
+
+          <form class="flex flex-col gap-5" onsubmit="return false;">
+            <!-- Email Field -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email address</span>
+              <input id="login-email" type="email" value="bilal.hassan@shifacare.pk" placeholder="you@shifacare.pk" inputmode="email" autocomplete="email" class="w-full rounded-md border border-border bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            </label>
+
+            <!-- Password Field with Show/Hide -->
+            <div class="flex flex-col gap-1.5">
+              <label for="login-password" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Password</label>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" value="tabib-demo-2026" placeholder="Enter your password" autocomplete="current-password" class="w-full rounded-md border border-border bg-surface pl-3.5 pr-11 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                <button id="toggle-password-btn" type="button" aria-label="Show password" class="absolute right-2 inline-flex h-8 w-8 items-center justify-center rounded-sm text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sign In Button -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-on-primary shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign in</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </button>
+          </form>
+        </article>
+
+        <!-- Demo Access Information Area -->
+        <aside class="rounded-lg border border-border bg-surface p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">info</span>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Demo access</h3>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="fillDemoAccount(&#39;bilal.hassan@shifacare.pk&#39;)" class="flex min-w-0 flex-col items-start rounded-md border border-border bg-surface-subtle p-3 text-left transition-colors duration-state-change hover:border-primary hover:bg-primary-container/30">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Patient Portal</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Bilal Hassan</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">bilal.hassan@shifacare.pk</span>
+            </button>
+            <button type="button" onclick="fillDemoAccount(&#39;reception@shifacare.pk&#39;)" class="flex min-w-0 flex-col items-start rounded-md border border-border bg-surface-subtle p-3 text-left transition-colors duration-state-change hover:border-primary hover:bg-primary-container/30">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Reception Desk</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">Clinic Admin</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant break-all">reception@shifacare.pk</span>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const pwdInput = document.getElementById('login-password');
+    const toggleBtn = document.getElementById('toggle-password-btn');
+    const toggleIcon = document.getElementById('toggle-password-icon');
+    if (toggleBtn && pwdInput && toggleIcon) {
+      toggleBtn.addEventListener('click', () => {
+        const isPassword = pwdInput.type === 'password';
+        pwdInput.type = isPassword ? 'text' : 'password';
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+    }
+    function fillDemoAccount(email) {
+      const emailInput = document.getElementById('login-email');
+      if (emailInput) emailInput.value = email;
+    }
+  </script>
+
+
+</body></html>

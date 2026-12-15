@@ -1,0 +1,332 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reception Dashboard — Tabib AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F5',
+        'on-primary-container': '#00363D',
+        'secondary': '#10B981',
+        'on-secondary': '#002113',
+        'secondary-container': '#BEFFDB',
+        'on-secondary-container': '#003824',
+        'dark-navy': '#12263A',
+        'background': '#F7FAFC',
+        'on-background': '#12263A',
+        'surface': '#FFFFFF',
+        'on-surface': '#12263A',
+        'surface-subtle': '#F7FAFC',
+        'surface-container': '#E8F3F5',
+        'on-surface-variant': '#4D6076',
+        'muted-text': '#718096',
+        'border': '#E5ECF0',
+        'outline': '#718096',
+        'outline-variant': '#E5ECF0',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Reception Operational Sidebar -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between min-h-[1024px] border-r border-border bg-surface px-4 py-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3 px-2">
+          <div class="flex h-9 w-9 items-center justify-center rounded-md bg-dark-navy text-on-primary shadow-sm" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3C7.02944 3 3 6.79812 3 11.4833C3 13.972 4.13694 16.2088 5.95222 17.758L5.2 21L8.68556 19.3492C9.72111 19.7448 10.8389 19.9667 12 19.9667C16.9706 19.9667 21 16.1685 21 11.4833C21 6.79812 16.9706 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M12 8V15M8.5 11.5H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">TABIB AI</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Reception Desk</span>
+          </div>
+        </div>
+
+        <nav aria-label="Reception navigation" class="flex flex-col gap-1">
+          <a href="#" aria-current="page" class="flex items-center gap-3 rounded-md bg-primary-container px-3 py-2.5 text-on-primary-container font-medium">
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">table_rows</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">All Appointments</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Doctors</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Change History</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-border">
+        <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Reception Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="flex items-center justify-between border-b border-border bg-surface px-4 py-3.5 sm:px-8">
+        <div class="flex items-center gap-2 text-on-surface-variant">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">calendar_today</span>
+          <span class="font-label text-label-lg tabular-nums">Tuesday, 15 December 2026</span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleResetDialog(true)" class="inline-flex items-center gap-1.5 rounded-md border border-error/40 bg-error-container px-3.5 py-2 font-label text-label-md text-on-error-container hover:bg-error hover:text-on-error transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+            <span>Reset demo data</span>
+          </button>
+          <div class="hidden sm:flex items-center gap-2.5 rounded-full border border-border bg-surface-subtle py-1.5 pl-2 pr-3.5">
+            <div class="flex h-7 w-7 items-center justify-center rounded-full bg-dark-navy text-on-primary font-label text-label-md">SC</div>
+            <span class="font-label text-label-md text-on-surface">Reception Admin</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-6 sm:px-8 sm:py-8 flex flex-col gap-6">
+        <!-- Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface mb-1">Reception Dashboard</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Manage clinic appointments and scheduling activity.</p>
+          </div>
+          <button type="button" class="inline-flex w-fit items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 font-label text-label-lg text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">refresh</span>
+            <span>Refresh</span>
+          </button>
+        </section>
+
+        <!-- Compact Overview Cards -->
+        <section aria-label="Clinic metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="rounded-lg border border-border bg-surface p-5 shadow-sm flex flex-col justify-between">
+            <span class="font-label text-label-md text-on-surface-variant mb-2">Total appointments</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">3</p>
+          </article>
+          <article class="rounded-lg border border-border bg-surface p-5 shadow-sm flex flex-col justify-between">
+            <span class="font-label text-label-md text-on-surface-variant mb-2">Booked appointments</span>
+            <p class="font-headline text-headline-lg text-primary tabular-nums">3</p>
+          </article>
+          <article class="rounded-lg border border-border bg-surface p-5 shadow-sm flex flex-col justify-between">
+            <span class="font-label text-label-md text-on-surface-variant mb-2">Cancelled appointments</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+          </article>
+          <article class="rounded-lg border border-border bg-surface p-5 shadow-sm flex flex-col justify-between">
+            <span class="font-label text-label-md text-on-surface-variant mb-2">Number of doctors</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums">3</p>
+          </article>
+        </section>
+
+        <!-- Filter Bar -->
+        <section class="rounded-lg border border-border bg-surface p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-title-md text-on-surface-variant pointer-events-none" aria-hidden="true">search</span>
+            <input id="reception-search" type="search" oninput="filterTable()" placeholder="Search patient..." class="w-full rounded-md border border-border bg-surface-subtle pl-9 pr-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </div>
+          <select id="filter-doctor" onchange="filterTable()" aria-label="Filter by doctor" class="rounded-md border border-border bg-surface-subtle px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <option value="all">All doctors</option>
+            <option value="Dr. Nadia Rehman">Dr. Nadia Rehman</option>
+            <option value="Dr. Kashif Mir">Dr. Kashif Mir</option>
+            <option value="Dr. Amna Farooq">Dr. Amna Farooq</option>
+          </select>
+          <select aria-label="Filter by date" class="rounded-md border border-border bg-surface-subtle px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <option>All upcoming dates</option>
+            <option>16 December 2026</option>
+            <option>17 December 2026</option>
+          </select>
+          <select aria-label="Filter by status" class="rounded-md border border-border bg-surface-subtle px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+            <option>All statuses</option>
+            <option>BOOKED</option>
+            <option>CANCELLED</option>
+          </select>
+        </section>
+
+        <!-- Main Appointment Table -->
+        <section data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto rounded-lg border border-border bg-surface shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-border bg-surface-subtle">
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Patient</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Doctor</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Specialty</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Appointment date</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Time</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Status</th>
+                <th scope="col" class="px-5 py-3.5 font-label text-label-md text-on-surface-variant">Last updated</th>
+              </tr>
+            </thead>
+            <tbody id="reception-tbody" class="divide-y divide-border">
+              <tr data-patient="bilal hassan" data-doctor="Dr. Nadia Rehman" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="px-5 py-4 font-body text-body-md font-medium text-on-surface">Bilal Hassan</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface">Dr. Nadia Rehman</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">General Physician</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface tabular-nums">17 December 2026</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface tabular-nums">11:00 AM</td>
+                <td class="px-5 py-4">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-success-container px-3 py-1 font-label text-label-md text-on-success-container">BOOKED</span>
+                </td>
+                <td class="px-5 py-4 font-body text-body-sm text-on-surface-variant tabular-nums">15 Dec, 09:05 AM</td>
+              </tr>
+              <tr data-patient="usama tariq" data-doctor="Dr. Kashif Mir" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="px-5 py-4 font-body text-body-md font-medium text-on-surface">Usama Tariq</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface">Dr. Kashif Mir</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Dentist</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface tabular-nums">16 December 2026</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface tabular-nums">4:00 PM</td>
+                <td class="px-5 py-4">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-success-container px-3 py-1 font-label text-label-md text-on-success-container">BOOKED</span>
+                </td>
+                <td class="px-5 py-4 font-body text-body-sm text-on-surface-variant tabular-nums">14 Dec, 04:22 PM</td>
+              </tr>
+              <tr data-patient="rabia anwar" data-doctor="Dr. Amna Farooq" class="hover:bg-surface-subtle transition-colors duration-state-change">
+                <td class="px-5 py-4 font-body text-body-md font-medium text-on-surface">Rabia Anwar</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface">Dr. Amna Farooq</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface-variant">Paediatrician</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface tabular-nums">17 December 2026</td>
+                <td class="px-5 py-4 font-body text-body-md text-on-surface tabular-nums">11:00 AM</td>
+                <td class="px-5 py-4">
+                  <span class="inline-flex items-center gap-1.5 rounded-full bg-success-container px-3 py-1 font-label text-label-md text-on-success-container">BOOKED</span>
+                </td>
+                <td class="px-5 py-4 font-body text-body-sm text-on-surface-variant tabular-nums">14 Dec, 02:10 PM</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Reset Demo Data Confirmation Dialog -->
+    <div id="reset-dialog" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-dark-navy/50 p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="reset-dialog-title" class="w-full max-w-md rounded-xl border border-border bg-surface p-6 shadow-lg">
+        <div class="flex items-start gap-3 mb-4">
+          <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-error-container text-on-error-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">warning</span>
+          </span>
+          <div>
+            <h2 id="reset-dialog-title" class="font-headline text-title-lg text-on-surface mb-1">Reset clinic demonstration data?</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              All appointment changes, conversations and pending actions will be removed. The original demonstration appointments will be restored.
+            </p>
+          </div>
+        </div>
+        <footer class="flex items-center justify-end gap-3 pt-4 border-t border-border">
+          <button type="button" onclick="toggleResetDialog(false)" class="rounded-md border border-border bg-surface px-4 py-2 font-label text-label-lg text-on-surface hover:bg-surface-subtle">Cancel</button>
+          <button type="button" onclick="toggleResetDialog(false)" class="rounded-md bg-error px-4 py-2 font-label text-label-lg text-on-error shadow-sm hover:opacity-95">Reset demonstration data</button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleResetDialog(show) {
+      const dialog = document.getElementById('reset-dialog');
+      if (dialog) dialog.hidden = !show;
+    }
+    function filterTable() {
+      const q = (document.getElementById('reception-search')?.value || '').toLowerCase();
+      const doc = document.getElementById('filter-doctor')?.value || 'all';
+      document.querySelectorAll('#reception-tbody tr').forEach((row) => {
+        const patient = row.getAttribute('data-patient') || '';
+        const doctor = row.getAttribute('data-doctor') || '';
+        const matchesQ = !q || patient.includes(q);
+        const matchesDoc = doc === 'all' || doctor === doc;
+        row.hidden = !(matchesQ && matchesDoc);
+      });
+    }
+  </script>
+
+
+</body></html>
