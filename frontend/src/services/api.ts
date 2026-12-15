@@ -1,4 +1,5 @@
 import type { LoginResponse, User } from '../types/auth';
+import type { Appointment } from '../types/appointment';
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api';
 
@@ -27,4 +28,7 @@ export const api = {
     }),
   me: () => request<User>('/auth/me'),
   logout: () => request<void>('/auth/logout', { method: 'POST' }),
+  appointments: {
+    me: () => request<Appointment[]>('/appointments/me'),
+  },
 };
