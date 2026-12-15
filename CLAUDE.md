@@ -136,3 +136,54 @@ Do not present incomplete functionality as working.
 - Timezone: `Asia/Karachi`
 - Demo password: `Demo123!` (documented; not a secret to protect)
 - Seed data: 5 demo users, 3 doctors, 3 exact initial appointments (see `PRD.md` section 5)
+
+---
+
+## Git Commit and Authorship Policy
+
+### Authorship
+
+- All commits on `laiba-branch` must use the correctly configured Git identity of the developer working on that branch.
+- Do not add Claude, Claude Code, Anthropic, or any AI tool as a commit author or co-author.
+- Do not add `Co-authored-by: Claude` or similar AI attribution trailers to any commit message.
+- Do not impersonate another human contributor.
+- Do not rewrite existing commits or alter already-pushed commit authorship.
+
+### Commit messages
+
+Use Conventional Commits format:
+
+```
+type(scope): concise description
+```
+
+Examples:
+- `feat(auth): implement patient login`
+- `feat(patient): implement patient dashboard`
+- `feat(chat): integrate OpenRouter`
+- `feat(ai): add Groq fallback`
+- `feat(appointments): implement confirmation UI`
+- `fix(auth): handle session restoration`
+- `refactor(ui): standardize shared components`
+- `docs(api): update API contract`
+
+Write meaningful, feature-specific messages. Do not use generic messages like "update files" or "fix things".
+
+### Pre-commit checklist
+
+Before every commit:
+
+1. Run `git status` and review all changed files.
+2. Run `git diff` and inspect the actual changes.
+3. Stage only the files directly related to the completed feature.
+4. Run relevant tests or TypeScript/lint checks.
+5. Verify that no `.env` files, API keys, passwords, or secrets are staged.
+6. Ask for the developer's explicit approval before committing.
+
+### Branch and push rules
+
+- Work on `laiba-branch` unless explicitly instructed otherwise.
+- Never push directly to `main`.
+- Never force-push to any branch.
+- Never use destructive Git commands (`reset --hard`, `checkout --`, `clean -f`, `push --force`) without explicit developer approval.
+- Push completed, approved commits to `origin laiba-branch`.
