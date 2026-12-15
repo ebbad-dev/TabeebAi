@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@theme {
+  --color-primary: #087f8c;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #e8f3f5;
+  --color-on-primary-container: #00363d;
+  --color-secondary: #10b981;
+  --color-dark-navy: #12263a;
+  --color-background: #f7fafc;
+  --color-surface: #ffffff;
+  --color-surface-container: #e8f3f5;
+  --color-muted-text: #718096;
+  --color-border: #e5ecf0;
+  --color-success: #16a34a;
+  --color-success-container: #c5ffc8;
+  --color-warning: #f59e0b;
+  --color-warning-container: #ffeede;
+  --color-error: #dc2626;
+  --color-error-container: #ffedea;
+
+  --font-display: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 16px;
+  --radius-control: 10px;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-dark-navy);
+  font-family: var(--font-body);
+}
