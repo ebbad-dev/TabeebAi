@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Assistant — Tabib AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#087F8C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F3F5',
+        'on-primary-container': '#00363D',
+        'secondary': '#10B981',
+        'on-secondary': '#002113',
+        'secondary-container': '#BEFFDB',
+        'on-secondary-container': '#003824',
+        'dark-navy': '#12263A',
+        'background': '#F7FAFC',
+        'on-background': '#12263A',
+        'surface': '#FFFFFF',
+        'on-surface': '#12263A',
+        'surface-subtle': '#F7FAFC',
+        'surface-container': '#E8F3F5',
+        'on-surface-variant': '#4D6076',
+        'muted-text': '#718096',
+        'border': '#E5ECF0',
+        'outline': '#718096',
+        'outline-variant': '#E5ECF0',
+        'success': '#16A34A',
+        'on-success': '#002109',
+        'success-container': '#C5FFC8',
+        'on-success-container': '#003914',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#FFEEDE',
+        'on-warning-container': '#472A00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes dotPulse { 0%, 80%, 100% { opacity: 0.3; transform: scale(0.85); } 40% { opacity: 1; transform: scale(1); } }
+    .dot-1 { animation: dotPulse 1.4s infinite ease-in-out both; animation-delay: 0s; }
+    .dot-2 { animation: dotPulse 1.4s infinite ease-in-out both; animation-delay: 0.2s; }
+    .dot-3 { animation: dotPulse 1.4s infinite ease-in-out both; animation-delay: 0.4s; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (Matches Patient Shell) -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 lg:flex-col lg:justify-between min-h-[1024px] border-r border-border bg-surface px-4 py-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center gap-3 px-2">
+          <div class="flex h-9 w-9 items-center justify-center rounded-md bg-primary text-on-primary shadow-sm" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3C7.02944 3 3 6.79812 3 11.4833C3 13.972 4.13694 16.2088 5.95222 17.758L5.2 21L8.68556 19.3492C9.72111 19.7448 10.8389 19.9667 12 19.9667C16.9706 19.9667 21 16.1685 21 11.4833C21 6.79812 16.9706 3 12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+              <path d="M12 8V15M8.5 11.5H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface tracking-tight">TABIB AI</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Patient Portal</span>
+          </div>
+        </div>
+
+        <nav aria-label="Patient navigation" class="flex flex-col gap-1">
+          <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#" aria-current="page" class="flex items-center justify-between rounded-md bg-primary-container px-3 py-2.5 text-on-primary-container font-medium">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">smart_toy</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Assistant</span>
+            </span>
+            <span class="h-2 w-2 rounded-full bg-secondary" aria-hidden="true"></span>
+          </a>
+          <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Appointments</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">stethoscope</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Doctors</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-on-surface-variant hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Profile</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-border">
+        <a href="#" class="flex items-center gap-3 rounded-md px-3 py-2.5 text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Conversational Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Chat Header -->
+      <header class="flex items-center justify-between gap-4 border-b border-border bg-surface px-4 py-3.5 sm:px-8">
+        <div class="flex items-center gap-3">
+          <div class="relative flex h-10 w-10 items-center justify-center rounded-full bg-primary text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+            <span class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-secondary ring-2 ring-surface" aria-label="Online"></span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Tabib AI Assistant</h1>
+              <span class="inline-flex items-center rounded-full bg-secondary-container px-2 py-0.5 font-label text-label-md text-on-secondary-container">Online</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Real-time ShifaCare scheduling assistant</p>
+          </div>
+        </div>
+
+        <!-- Interactive State Switcher for Hackathon Demo + Voice Trigger -->
+        <div class="flex items-center gap-2">
+          <div class="hidden md:flex items-center rounded-md border border-border bg-surface-subtle p-1 gap-1" role="group" aria-label="Preview confirmation state">
+            <button type="button" onclick="setChatState(&#39;pending&#39;)" id="tab-pending" class="rounded-sm bg-surface px-2.5 py-1 font-label text-label-md text-on-surface shadow-sm">Awaiting</button>
+            <button type="button" onclick="setChatState(&#39;success&#39;)" id="tab-success" class="rounded-sm px-2.5 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface">Confirmed</button>
+            <button type="button" onclick="setChatState(&#39;unavailable&#39;)" id="tab-unavailable" class="rounded-sm px-2.5 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface">Unavailable</button>
+            <button type="button" onclick="setChatState(&#39;expired&#39;)" id="tab-expired" class="rounded-sm px-2.5 py-1 font-label text-label-md text-on-surface-variant hover:text-on-surface">Expired</button>
+          </div>
+          <button type="button" onclick="toggleVoiceModal(true)" class="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface px-3 py-2 font-label text-label-md text-primary hover:bg-primary-container/40 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+            <span class="hidden sm:inline">Voice mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Conversation Stream -->
+      <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:px-8 flex flex-col gap-6 pb-36 lg:pb-8">
+
+        <!-- Suggested Prompts Row -->
+        <div class="flex flex-wrap items-center gap-2" aria-label="Suggested prompts">
+          <button type="button" class="rounded-full border border-border bg-surface px-3.5 py-1.5 font-label text-label-md text-on-surface hover:border-primary hover:bg-primary-container/30 transition-colors duration-state-change">Book an appointment</button>
+          <button type="button" class="rounded-full border border-border bg-surface px-3.5 py-1.5 font-label text-label-md text-on-surface hover:border-primary hover:bg-primary-container/30 transition-colors duration-state-change">Find a doctor</button>
+          <button type="button" class="rounded-full border border-primary bg-primary-container px-3.5 py-1.5 font-label text-label-md text-on-primary-container">Reschedule my appointment</button>
+          <button type="button" class="rounded-full border border-border bg-surface px-3.5 py-1.5 font-label text-label-md text-on-surface hover:border-primary hover:bg-primary-container/30 transition-colors duration-state-change">View my appointments</button>
+        </div>
+
+        <!-- Message 1: Assistant Welcome -->
+        <div class="flex items-start gap-3 max-w-2xl">
+          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary mt-0.5" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">smart_toy</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <div class="rounded-lg rounded-tl-sm border border-border bg-surface px-4 py-3 shadow-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Hello Bilal! I&#39;m your Tabib AI assistant. I can help you book appointments, find doctors, reschedule visits or check availability. How may I help you today?
+              </p>
+            </div>
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums">9:14 AM</span>
+          </div>
+        </div>
+
+        <!-- Message 2: Patient Request -->
+        <div class="flex items-start justify-end gap-3 self-end max-w-xl">
+          <div class="flex flex-col items-end gap-1">
+            <div class="rounded-lg rounded-tr-sm bg-primary px-4 py-3 text-on-primary shadow-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                I&#39;m busy the day after tomorrow. Can you move my appointment to Friday at the same time?
+              </p>
+            </div>
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums">9:15 AM</span>
+          </div>
+        </div>
+
+        <!-- Message 3: Assistant Checking Availability -->
+        <div class="flex items-start gap-3 max-w-2xl">
+          <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary mt-0.5" aria-hidden="true">
+            <span class="material-symbols-outlined text-title-md">smart_toy</span>
+          </div>
+          <div class="flex flex-col gap-3 w-full">
+            <div class="rounded-lg rounded-tl-sm border border-border bg-surface px-4 py-3 shadow-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty">
+                Of course! Let me check Dr. Nadia&#39;s availability for Friday, 18 December 2026 at 11:00 AM.
+              </p>
+            </div>
+
+            <!-- Distinct Loading / Progress Indicator -->
+            <div class="inline-flex w-fit items-center gap-3 rounded-full border border-border bg-surface px-4 py-2 shadow-sm">
+              <span class="flex items-center gap-1" aria-hidden="true">
+                <span class="h-2 w-2 rounded-full bg-primary dot-1"></span>
+                <span class="h-2 w-2 rounded-full bg-primary dot-2"></span>
+                <span class="h-2 w-2 rounded-full bg-secondary dot-3"></span>
+              </span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Checking real-time availability...</span>
+            </div>
+
+            <!-- STATE 1: Awaiting Confirmation Card (Default) -->
+            <article id="state-pending" class="rounded-lg border border-border bg-surface p-6 shadow-sm">
+              <header class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-border">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-md bg-primary-container text-primary">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_repeat</span>
+                  </span>
+                  <div>
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Appointment rescheduling</h2>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Review the proposed change below</p>
+                  </div>
+                </div>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 rounded-full bg-warning-container px-3 py-1 text-on-warning-container">
+                  <span class="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Awaiting confirmation</span>
+                </span>
+              </header>
+
+              <!-- Two Comparison Sections -->
+              <div class="grid grid-cols-1 md:grid-cols-11 gap-4 items-center mb-5">
+                <!-- Current Appointment -->
+                <div class="md:col-span-5 rounded-md border border-border bg-surface-subtle p-4">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase tracking-wide block mb-2">Current appointment</span>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dr. Nadia Rehman</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mb-3">General Physician</p>
+                  <div class="flex flex-col gap-1 text-on-surface-variant">
+                    <span class="font-body text-body-md tabular-nums">Thursday, 17 December 2026</span>
+                    <span class="font-body text-body-md tabular-nums">11:00 AM</span>
+                  </div>
+                </div>
+
+                <!-- Transition Arrow -->
+                <div class="md:col-span-1 flex items-center justify-center">
+                  <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary-container text-primary">
+                    <span class="material-symbols-outlined text-title-md md:rotate-0 rotate-90" aria-hidden="true">arrow_forward</span>
+                  </span>
+                </div>
+
+                <!-- Proposed Appointment -->
+                <div class="md:col-span-5 rounded-md border border-primary bg-primary-container/30 p-4">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wide">Proposed appointment</span>
+                    <span class="inline-flex items-center gap-1 font-label text-label-md text-on-success-container">
+                      <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                      Available
+                    </span>
+                  </div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Dr. Nadia Rehman</p>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mb-3">General Physician</p>
+                  <div class="flex flex-col gap-1 text-on-surface font-medium">
+                    <span class="font-body text-body-md tabular-nums">Friday, 18 December 2026</span>
+                    <span class="font-body text-body-md tabular-nums">11:00 AM</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Confirmation Actions -->
+              <footer class="flex flex-col gap-3 pt-4 border-t border-border">
+                <div class="flex flex-wrap items-center gap-3">
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="setChatState(&#39;success&#39;)" class="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-2.5 text-on-primary shadow-sm transition-colors duration-state-change hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Confirm change</span>
+                  </button>
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-5 py-2.5 text-on-surface transition-colors duration-state-change hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Keep current appointment</span>
+                  </button>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">lock</span>
+                  Your appointment will only be updated after confirmation.
+                </p>
+              </footer>
+            </article>
+
+            <!-- STATE 2: Appointment Successfully Rescheduled -->
+            <article id="state-success" hidden class="rounded-lg border border-success bg-surface p-6 shadow-sm">
+              <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+                <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-success-container text-on-success-container">
+                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">check_circle</span>
+                </div>
+                <div class="flex-1">
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface mb-1">Your appointment has been successfully rescheduled!</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-4">ShifaCare reception has updated your schedule.</p>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-md border border-border bg-surface-subtle p-4 mb-5">
+                    <div>
+                      <span class="font-label text-label-md text-on-surface-variant block">Doctor</span>
+                      <span class="font-title text-title-md text-on-surface">Dr. Nadia Rehman</span>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-md text-on-surface-variant block">Appointment reference</span>
+                      <span class="font-mono text-mono-sm text-primary">TAB-2026-841</span>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-md text-on-surface-variant block">Date</span>
+                      <span class="font-body text-body-md text-on-surface tabular-nums">Friday, 18 December 2026</span>
+                    </div>
+                    <div>
+                      <span class="font-label text-label-md text-on-surface-variant block">Time</span>
+                      <span class="font-body text-body-md text-on-surface tabular-nums">11:00 AM</span>
+                    </div>
+                  </div>
+
+                  <button type="button" class="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-label text-label-lg text-on-primary shadow-sm hover:opacity-95">
+                    <span>View appointment</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- STATE 3: Requested Slot Unavailable + Alternative Options -->
+            <article id="state-unavailable" hidden class="rounded-lg border border-border bg-surface p-6 shadow-sm">
+              <div class="flex items-start gap-3 mb-4">
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-warning-container text-on-warning-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_busy</span>
+                </span>
+                <div>
+                  <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Requested slot unavailable</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Unfortunately, Friday at 11:00 AM has just been booked. Here are the nearest available alternatives.
+                  </p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                <div class="flex flex-col justify-between rounded-md border border-border bg-surface-subtle p-4">
+                  <div class="mb-3">
+                    <span class="font-label text-label-md text-primary block mb-1">Option A</span>
+                    <p class="font-title text-title-md text-on-surface tabular-nums">Friday, 18 December</p>
+                    <p class="font-body text-body-md text-on-surface-variant tabular-nums">11:30 AM</p>
+                  </div>
+                  <button type="button" onclick="setChatState(&#39;pending&#39;)" class="w-full rounded-md border border-primary bg-surface px-3 py-2 font-label text-label-md text-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Select</button>
+                </div>
+                <div class="flex flex-col justify-between rounded-md border border-border bg-surface-subtle p-4">
+                  <div class="mb-3">
+                    <span class="font-label text-label-md text-primary block mb-1">Option B</span>
+                    <p class="font-title text-title-md text-on-surface tabular-nums">Friday, 18 December</p>
+                    <p class="font-body text-body-md text-on-surface-variant tabular-nums">12:00 PM</p>
+                  </div>
+                  <button type="button" onclick="setChatState(&#39;pending&#39;)" class="w-full rounded-md border border-primary bg-surface px-3 py-2 font-label text-label-md text-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Select</button>
+                </div>
+                <div class="flex flex-col justify-between rounded-md border border-border bg-surface-subtle p-4">
+                  <div class="mb-3">
+                    <span class="font-label text-label-md text-primary block mb-1">Option C</span>
+                    <p class="font-title text-title-md text-on-surface tabular-nums">Monday, 21 December</p>
+                    <p class="font-body text-body-md text-on-surface-variant tabular-nums">10:00 AM</p>
+                  </div>
+                  <button type="button" onclick="setChatState(&#39;pending&#39;)" class="w-full rounded-md border border-primary bg-surface px-3 py-2 font-label text-label-md text-primary hover:bg-primary hover:text-on-primary transition-colors duration-state-change">Select</button>
+                </div>
+              </div>
+
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Selecting an alternative opens a confirmation step — your appointment is not changed until you confirm.
+              </p>
+            </article>
+
+            <!-- STATE 4: Expired Confirmation -->
+            <article id="state-expired" hidden class="rounded-lg border border-border bg-surface p-6 shadow-sm">
+              <div class="flex items-start gap-3">
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-error-container text-on-error-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">timer_off</span>
+                </span>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">Confirmation window expired</h2>
+                    <span class="rounded-full bg-error-container px-2.5 py-0.5 font-label text-label-md text-on-error-container">Expired</span>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-4">
+                    This slot hold expired before confirmation. Your original appointment on Thursday, 17 December 2026 at 11:00 AM remains unchanged.
+                  </p>
+                  <button type="button" onclick="setChatState(&#39;pending&#39;)" class="rounded-md bg-primary px-4 py-2 font-label text-label-lg text-on-primary hover:opacity-95">Check availability again</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </main>
+
+      <!-- Chat Input Bar -->
+      <footer class="sticky bottom-16 lg:bottom-0 border-t border-border bg-surface px-4 py-3.5 sm:px-8">
+        <div class="max-w-4xl mx-auto flex items-center gap-3">
+          <button type="button" onclick="toggleVoiceModal(true)" aria-label="Use voice assistant" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-primary hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+          </button>
+
+          <div class="flex-1 relative flex items-center">
+            <input type="text" placeholder="Ask Tabib AI to book, reschedule, or check doctor hours..." class="w-full rounded-full border border-border bg-surface-subtle pl-5 pr-12 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </div>
+
+          <button type="button" aria-label="Send message" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary shadow-sm hover:opacity-95 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">send</span>
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav aria-label="Mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-20 border-t border-border bg-surface px-2 py-2 grid grid-cols-4 gap-1">
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-md">Overview</span>
+      </a>
+      <a href="#" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">smart_toy</span>
+        <span class="font-label text-label-md">AI Chat</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-md">Visits</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 py-1 text-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">stethoscope</span>
+        <span class="font-label text-label-md">Doctors</span>
+      </a>
+    </nav>
+
+    <!-- Retell AI Voice Assistant Modal -->
+    <div id="voice-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-dark-navy/50 p-4">
+      <div role="dialog" aria-modal="true" aria-labelledby="voice-modal-title" class="w-full max-w-md rounded-xl border border-border bg-surface p-8 shadow-lg text-center flex flex-col items-center gap-6">
+        <div class="w-full flex items-center justify-between">
+          <span class="font-headline text-title-md text-on-surface">TABIB AI Voice</span>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-secondary-container px-2.5 py-1 font-label text-label-md text-on-secondary-container">
+            <span class="h-1.5 w-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+            Connected · Retell AI
+          </span>
+        </div>
+
+        <div class="relative flex h-28 w-28 items-center justify-center rounded-full bg-primary-container">
+          <div class="flex h-20 w-20 items-center justify-center rounded-full bg-primary text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-display-lg" aria-hidden="true">graphic_eq</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 id="voice-modal-title" class="font-headline text-headline-md text-on-surface mb-1">Listening to your request...</h2>
+          <p class="font-body text-body-sm text-on-surface-variant">Speak naturally to book or reschedule</p>
+        </div>
+
+        <div class="w-full rounded-lg border border-border bg-surface-subtle p-4 text-left flex flex-col gap-2">
+          <p class="font-body text-body-sm text-on-surface-variant">Checking available doctors...</p>
+          <p class="font-body text-body-md text-on-surface">&#34;Your requested appointment is available. Would you like me to confirm it?&#34;</p>
+        </div>
+
+        <button type="button" onclick="toggleVoiceModal(false)" class="inline-flex items-center justify-center gap-2 rounded-full bg-error px-6 py-3 font-label text-label-lg text-on-error shadow-sm hover:opacity-95">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">call_end</span>
+          <span>End call</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function setChatState(state) {
+      const states = ['pending', 'success', 'unavailable', 'expired'];
+      states.forEach((s) => {
+        const el = document.getElementById('state-' + s);
+        const tab = document.getElementById('tab-' + s);
+        if (el) el.hidden = (s !== state);
+        if (tab) {
+          if (s === state) {
+            tab.classList.add('bg-surface', 'text-on-surface', 'shadow-sm');
+            tab.classList.remove('text-on-surface-variant');
+          } else {
+            tab.classList.remove('bg-surface', 'text-on-surface', 'shadow-sm');
+            tab.classList.add('text-on-surface-variant');
+          }
+        }
+      });
+    }
+    function toggleVoiceModal(show) {
+      const modal = document.getElementById('voice-modal');
+      if (modal) modal.hidden = !show;
+    }
+  </script>
+
+
+</body></html>
