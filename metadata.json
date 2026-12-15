@@ -1,0 +1,8 @@
+{
+  "name": "Tabib AI",
+  "description": "Tabib AI — ShifaCare Family Clinic intelligent appointment booking and reception platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

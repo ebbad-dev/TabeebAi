@@ -1,58 +1,9 @@
-# Environment variables and secrets
-.env
-.env.local
-.env.*.local
-.env.production
-.env.staging
-!.env.example
-
-# Node / frontend
 node_modules/
-dist/
 build/
-.vite/
-
-# Python / backend
-__pycache__/
-*.py[cod]
-*.pyo
-.venv/
-venv/
-env/
-ENV/
-*.egg-info/
-.eggs/
 dist/
-*.so
-
-# macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-
-# IDE and editor
-.idea/
-.vscode/
-*.swp
-*.swo
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# Testing and coverage
 coverage/
-.coverage
-htmlcov/
-.pytest_cache/
-*.lcov
-.nyc_output/
-
-# Logs
+.DS_Store
 *.log
-logs/
-
-# Misc
-*.pem
-.cache/
+.env*
+!.env.example
+.aistudio/
